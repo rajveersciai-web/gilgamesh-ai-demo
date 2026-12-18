@@ -7,7 +7,7 @@ export interface CitationItem {
 export interface PresetConfig {
   query: string;
   synthesis: string;
-  citations: CitationItem;
+  citations: CitationItem[];
   latencyMs: number;
   confidencePct: number;
   tokensSaved: number;
@@ -31,9 +31,9 @@ export interface CompanyConfig {
   tenantId: string;
   heroTitle: string;
   heroSubtitle: string;
-  stagePills: string;
-  presets: PresetConfig;
-  knowledgeChunks: KnowledgeChunk;
+  stagePills: string[];
+  presets: PresetConfig[];
+  knowledgeChunks: KnowledgeChunk[];
   simulator: {
     slider1Label: string;
     slider1Max: number;
@@ -47,7 +47,7 @@ export interface CompanyConfig {
     annualSavingsMultiplier: number;
     hoursRestoredMultiplier: number;
   };
-  benchmarks: BenchmarkCard;
+  benchmarks: BenchmarkCard[];
 }
 export const COMPANY_CONFIG: CompanyConfig = {
   brandName: "Gilgamesh AI Studio",
