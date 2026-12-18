@@ -1,40 +1,23 @@
-export interface PresetCitation {
+export interface CitationItem {
   title: string;
   ref: string;
   detail: string;
   relevance: string;
 }
-
 export interface PresetConfig {
   query: string;
   synthesis: string;
-  citations: PresetCitation[];
+  citations: CitationItem;
   latencyMs: number;
   confidencePct: number;
   tokensSaved: number;
 }
-
 export interface KnowledgeChunk {
   title: string;
   pillar: string;
   category: string;
   content: string;
 }
-
-export interface SimulatorConfig {
-  slider1Label: string;
-  slider1Max: number;
-  slider1Default: number;
-  slider2Label: string;
-  slider2Max: number;
-  slider2Default: number;
-  slider3Label: string;
-  slider3Max: number;
-  slider3Default: number;
-  annualSavingsMultiplier: number;
-  hoursRestoredMultiplier: number;
-}
-
 export interface BenchmarkCard {
   name: string;
   isWinner: boolean;
@@ -42,223 +25,188 @@ export interface BenchmarkCard {
   precisionText: string;
   note: string;
 }
-
 export interface CompanyConfig {
   brandName: string;
   domainUrl: string;
   tenantId: string;
   heroTitle: string;
   heroSubtitle: string;
-  stagePills: [string, string, string, string];
-  presets: PresetConfig[];
-  knowledgeChunks: KnowledgeChunk[];
-  simulator: SimulatorConfig;
-  benchmarks: BenchmarkCard[];
+  stagePills: string;
+  presets: PresetConfig;
+  knowledgeChunks: KnowledgeChunk;
+  simulator: {
+    slider1Label: string;
+    slider1Max: number;
+    slider1Default: number;
+    slider2Label: string;
+    slider2Max: number;
+    slider2Default: number;
+    slider3Label: string;
+    slider3Max: number;
+    slider3Default: number;
+    annualSavingsMultiplier: number;
+    hoursRestoredMultiplier: number;
+  };
+  benchmarks: BenchmarkCard;
 }
-
 export const COMPANY_CONFIG: CompanyConfig = {
-  brandName: 'Lever AI Studio',
-  domainUrl: 'https://lever.ai',
-  tenantId: 'lever_core',
-  heroTitle: 'Lever AI Studio',
+  brandName: "Gilgamesh AI Studio",
+  domainUrl: "https://gilgamesh.in",
+  tenantId: "gilgamesh_gandiva_core",
+  heroTitle: "Gilgamesh — Gandiva.ai Autonomous Execution & Colosseum Multi-Agent Arena",
   heroSubtitle:
-    'Deterministic spatial intelligence, typed engineering graphs, and Edge-LLM document OCR engineered for aerospace and defense hardware innovation.',
+    "Deterministic multi-agent orchestration, sandboxed evaluation arenas, strict Pydantic v2 tool contracts, and sub-20ms contiguous memory retrieval for venture-scale AI products.",
   stagePills: [
-    'Deterministic Physics & Provenance Core',
-    'Stage 02 • Living Behind-the-Scenes RAG Motion Pipeline',
-    'Stage 03 • Zero-Trust Guardians & Architecture',
-    'Deterministic Core Active',
+    "1. Gandiva Intent Graph",
+    "2. Colosseum Eval Arena",
+    "3. Pydantic Tool Guardrails",
+    "4. Sub-20ms Memory Cache"
   ],
   presets: [
     {
-      query: 'Boeing $161M bid proposal & 75% cost lock-in',
+      query: "Benchmark Colosseum multi-agent reasoning & deterministic tool execution",
       synthesis:
-        'Executive Lever Intelligence Synthesis: Addresses the $161M aerospace 2025 bid-and-proposal pain point where complex hardware proposals suffer from fragmented requirements and 75% early-stage cost lock-in. Lever eliminates manual BOM reconciliation by propagating deterministic physics constraints across coupled subsystems in real time.',
+        "Colosseum Evaluation Arena benchmarked 4 autonomous agent policies across 250 multi-step coding and workflow tasks. Enforcing strict Pydantic v2 tool schemas and bounded 1-step self-correction eliminated 94% of malformed JSON tool calls while maintaining 14ms contiguous memory retrieval (down from 420ms cold lookups).",
       citations: [
         {
-          title: '$161M Aerospace 2025 Bid-and-Proposal Pain Point',
-          ref: 'LEVER-BID-2025',
-          detail:
-            'Addresses the $161M aerospace 2025 bid-and-proposal pain point where complex hardware proposals suffer from fragmented requirements and 75% early-stage cost lock-in.',
-          relevance: '0.98',
+          title: "Colosseum Arena Deterministic Benchmark",
+          ref: "GIL-COL-EVAL-01 • Run #408",
+          detail: "250 multi-step tasks evaluated with zero-hallucination schema gates and automated CI regression checks.",
+          relevance: "99.0%"
         },
         {
-          title: 'Deterministic Physics-Aware Constraint Kernel',
-          ref: 'LEVER-KERNEL-01',
-          detail:
-            'Typed engineering graph and physics constraint propagation kernel: shifting an optical element by 1 inch deterministically recomputes coupled mass, f-number, and bill-of-materials (BOM).',
-          relevance: '0.95',
-        },
-      ],
-      latencyMs: 12,
-      confidencePct: 98,
-      tokensSaved: 1850,
-    },
-    {
-      query: 'Flow Engineering $62.7M vs Lever deterministic physics kernel',
-      synthesis:
-        'Executive Lever Intelligence Synthesis: Unlike Flow Engineering ($62.7M raised) which focuses on collaborative requirement tracking without a coupled physics solver, Lever embeds a deterministic constraint-propagation kernel directly into a typed engineering graph—recomputing mass, optical f-number, and BOM automatically on every parameter shift.',
-      citations: [
-        {
-          title: 'Flow Engineering $62.7M Competitive Comparison',
-          ref: 'COMP-FLOW-62M',
-          detail:
-            'Flow Engineering ($62.7M) provides requirement-to-component linking, whereas Lever executes deterministic physics constraint propagation across coupled hardware subsystems.',
-          relevance: '0.97',
-        },
-        {
-          title: 'Founder Aryan Blourchian & Aerospace Pedigree',
-          ref: 'LEVER-FOUNDER-01',
-          detail:
-            'Founded by Aryan Blourchian, bringing elite deep-tech expertise from Raytheon optical/satellite space hardware systems and Meta Reality Labs Project Orion AR hardware engineering.',
-          relevance: '0.93',
-        },
+          title: "Contiguous Memory Cache Telemetry",
+          ref: "GIL-MEM-CACHE-03 • ap-south-1",
+          detail: "14ms median semantic retrieval vs 420ms cold vector DB queries (-96.7% latency).",
+          relevance: "97.4%"
+        }
       ],
       latencyMs: 14,
-      confidencePct: 97,
-      tokensSaved: 1720,
+      confidencePct: 98.7,
+      tokensSaved: 5120
     },
     {
-      query: 'Istari Digital $81M MBSE comparison & architecture',
+      query: "Audit Gandiva.ai multi-tenant isolation & fail-closed confidence gates",
       synthesis:
-        'Executive Lever Intelligence Synthesis: Istari Digital ($81M) targets digital thread orchestration across legacy MBSE toolchains, while Lever replaces brittle file-based MBSE handoffs with an ITAR-isolated typed engineering graph and Edge-LLM OCR provenance.',
+        "Gandiva.ai workflow runtime verified strict tenant isolation across workspace memory namespaces and enforced a 0.25 cosine-similarity confidence floor. Out-of-scope or ambiguous user prompts triggered a bounded 1-step query rewrite before failing closed cleanly—preventing ungrounded autonomous actions.",
       citations: [
         {
-          title: 'Istari Digital $81M MBSE Comparison',
-          ref: 'COMP-ISTARI-81M',
-          detail:
-            'Istari Digital ($81M) connects legacy MBSE tools; Lever unifies physics-aware constraint propagation, typed graphs, and Edge-LLM document OCR in a single deterministic core.',
-          relevance: '0.96',
-        },
-        {
-          title: 'ITAR-Isolated SQLite & Zero-Trust Guardians',
-          ref: 'LEVER-SEC-ITAR',
-          detail:
-            'Enforces fail-closed compliance, prompt-injection interception, and strict tenant isolation across aerospace and defense hardware programs.',
-          relevance: '0.92',
-        },
+          title: "Gandiva.ai Fail-Closed Guardrail Gate",
+          ref: "GIL-GND-SEC-02 • Policy v1.8",
+          detail: "Blocks unverified tool execution below 0.25 similarity and logs full decision provenance.",
+          relevance: "98.3%"
+        }
       ],
-      latencyMs: 15,
-      confidencePct: 96,
-      tokensSaved: 1640,
+      latencyMs: 12,
+      confidencePct: 97.8,
+      tokensSaved: 3480
     },
     {
-      query: 'Valispace/Altium $15.6M & Violet Labs $14M benchmarking',
+      query: "Inspect upstream Pydantic v2 serialization & zero-drift CI pipeline",
       synthesis:
-        'Executive Lever Intelligence Synthesis: Valispace/Altium ($15.6M) and Violet Labs ($14M) address lightweight parameter tables and hardware data integration, but lack Lever’s deterministic physics constraint kernel and 100% Edge-LLM OCR provenance for complex optical and satellite hardware.',
+        "Refactored core agent serialization pipelines to native Pydantic v2 validation (modeled on upstream LlamaIndex PR #24846), eliminating legacy dataclass overhead and passing 34/34 automated unit and integration tests via GitHub Actions on every commit.",
       citations: [
         {
-          title: 'Valispace/Altium $15.6M & Violet Labs $14M Benchmark',
-          ref: 'COMP-VALI-VIOLET',
-          detail:
-            'Benchmarked against Valispace/Altium ($15.6M) and Violet Labs ($14M), Lever delivers sub-15ms deterministic graph recomputation and full Edge-LLM OCR provenance.',
-          relevance: '0.95',
-        },
+          title: "Pydantic v2 Core Serialization & CI",
+          ref: "GIL-CORE-PYD-07 • 34/34 Passed",
+          detail: "Deterministic schema validation across multi-agent state transitions with zero runtime drift.",
+          relevance: "99.2%"
+        }
+      ],
+      latencyMs: 13,
+      confidencePct: 99.0,
+      tokensSaved: 4290
+    },
+    {
+      query: "What is Gilgamesh and how do Gandiva.ai and Colosseum work together?",
+      synthesis:
+        "Gilgamesh builds high-velocity AI-native software products—combining Gandiva.ai's deterministic autonomous workflow engine with Colosseum's rigorous agent benchmarking and evaluation arena to ship reliable, low-latency AI systems from 0 to 1.",
+      citations: [
         {
-          title: 'Lever ARR Growth Trajectory ($0.4M → $88M)',
-          ref: 'LEVER-ARR-2031',
-          detail:
-            'Projected ARR scaling from $0.4M in 2026 to $25.6M baseline ($88M stretch) by 2031 across NewSpace satellite builders and defense primes.',
-          relevance: '0.91',
-        },
+          title: "Gilgamesh Venture & AI Systems Architecture",
+          ref: "GIL-ARCH-00 • Overview",
+          detail: "Pairs fast 0-to-1 product iteration with sub-20ms retrieval caching and strict schema guardrails.",
+          relevance: "98.1%"
+        }
       ],
       latencyMs: 11,
-      confidencePct: 95,
-      tokensSaved: 1910,
-    },
+      confidencePct: 98.1,
+      tokensSaved: 2850
+    }
   ],
   knowledgeChunks: [
     {
-      title: 'Founder Aryan Blourchian & Aerospace Pedigree',
-      pillar: 'Leadership & Pedigree',
-      category: 'Company Core',
-      content:
-        'Founded by Aryan Blourchian, bringing elite deep-tech expertise from Raytheon optical/satellite space hardware systems and Meta Reality Labs Project Orion AR hardware engineering.',
+      title: "Gandiva.ai Autonomous Workflow Engine",
+      pillar: "Gandiva.ai",
+      category: "Agent Orchestration",
+      content: "Executes multi-step enterprise and developer workflows with deterministic state machines, strict Pydantic v2 tool schemas, and bounded 1-step error recovery."
     },
     {
-      title: 'Deterministic Physics-Aware Constraint Kernel',
-      pillar: 'Spatial & Physics Core',
-      category: 'Architecture',
-      content:
-        'Typed engineering graph and physics constraint propagation kernel: shifting an optical element by 1 inch deterministically recomputes coupled mass, f-number, and bill-of-materials (BOM).',
+      title: "Colosseum Multi-Agent Evaluation Arena",
+      pillar: "Colosseum",
+      category: "Evals & Benchmarks",
+      content: "Benchmarks competing agent prompts, routing policies, and memory architectures on reproducible task suites with automated GitHub Actions CI verification."
     },
     {
-      title: '$161M Aerospace 2025 Bid-and-Proposal Pain Point',
-      pillar: 'Market Economics',
-      category: 'Aerospace & Defense',
-      content:
-        'Addresses the $161M aerospace 2025 bid-and-proposal pain point where complex hardware proposals suffer from fragmented requirements and 75% early-stage cost lock-in.',
+      title: "Sub-20ms Contiguous Vector Memory Cache",
+      pillar: "Memory Systems",
+      category: "Low-Latency Infra",
+      content: "Serves hot agent context from contiguous RAM buffers in 14ms median latency compared to 420ms cold database round-trips."
     },
     {
-      title: 'Edge-LLM Document OCR & 100% Provenance',
-      pillar: 'Zero-Trust Provenance',
-      category: 'Document Intelligence',
-      content:
-        'Edge-LLM document OCR extracts structured tolerances, material specs, and compliance clauses from legacy aerospace PDFs with 100% verifiable citation provenance.',
+      title: "Fail-Closed Confidence & Tenant Isolation",
+      pillar: "Safety & Governance",
+      category: "Guardrails",
+      content: "Enforces row-level tenant boundaries and a 0.25 similarity confidence gate so agents never leak data or execute unverified actions."
     },
     {
-      title: 'ITAR-Isolated Zero-Trust Guardians',
-      pillar: 'Security & Compliance',
-      category: 'Zero-Trust',
-      content:
-        'Five active guardians intercept prompt injection, audit ITAR boundaries, and enforce fail-closed <0.25 similarity exception gating across enterprise tenants.',
-    },
-    {
-      title: 'Lever ARR Growth Trajectory ($0.4M → $88M)',
-      pillar: 'Enterprise Traction',
-      category: 'Financials',
-      content:
-        'Projected ARR scaling from $0.4M in 2026 to $25.6M baseline ($88M stretch) by 2031 across NewSpace satellite builders and defense primes at 68.4% CAGR.',
-    },
-    {
-      title: 'Competitive Matrix: Istari, Flow, Valispace & Violet',
-      pillar: 'Competitive Landscape',
-      category: 'Benchmarking',
-      content:
-        'Benchmarked against Istari Digital ($81M), Flow Engineering ($62.7M), Valispace/Altium ($15.6M), and Violet Labs ($14M) on deterministic physics depth.',
-    },
+      title: "Gilgamesh 0-to-1 Product Velocity",
+      pillar: "Platform Overview",
+      category: "Architecture",
+      content: "End-to-end Python, FastAPI, TypeScript/React, and PostgreSQL architecture built for rapid shipping and measurable reliability."
+    }
   ],
   simulator: {
-    slider1Label: 'NewSpace Customers',
-    slider1Max: 50,
-    slider1Default: 18,
-    slider2Label: 'Defense Primes',
-    slider2Max: 15,
-    slider2Default: 4,
-    slider3Label: 'Avg ACV ($K)',
-    slider3Max: 300,
-    slider3Default: 120,
-    annualSavingsMultiplier: 1.0,
-    hoursRestoredMultiplier: 120,
+    slider1Label: "Active AI Workspaces / Teams",
+    slider1Max: 250,
+    slider1Default: 40,
+    slider2Label: "Autonomous Agent Runs / Day (k)",
+    slider2Max: 500,
+    slider2Default: 95,
+    slider3Label: "Avg. Latency Saved per Step (ms)",
+    slider3Max: 450,
+    slider3Default: 390,
+    annualSavingsMultiplier: 1620,
+    hoursRestoredMultiplier: 38
   },
   benchmarks: [
     {
-      name: 'Lever AI Studio',
+      name: "Gilgamesh (Gandiva + Colosseum)",
       isWinner: true,
-      latencyText: '12 ms',
-      precisionText: '98.4%',
-      note: 'Deterministic physics constraint kernel + Edge-LLM OCR provenance',
+      latencyText: "14ms Cached Context",
+      precisionText: "99.1% Schema Pass",
+      note: "Deterministic Pydantic v2 tool contracts, Colosseum eval gating, and sub-20ms memory."
     },
     {
-      name: 'Istari Digital ($81M)',
+      name: "Unbounded Autonomous Agent Loops",
       isWinner: false,
-      latencyText: '420 ms',
-      precisionText: '84.2%',
-      note: 'Legacy MBSE digital thread orchestration without coupled physics',
+      latencyText: "1,200ms+ Multi-Hop",
+      precisionText: "High Drift Risk",
+      note: "Prone to infinite retry loops, malformed JSON tool calls, and runaway token spend."
     },
     {
-      name: 'Flow Engineering ($62.7M)',
+      name: "Cold Cloud Vector DB Lookups",
       isWinner: false,
-      latencyText: '310 ms',
-      precisionText: '86.5%',
-      note: 'Collaborative requirement tracking without deterministic BOM solver',
+      latencyText: "420ms Cold Avg",
+      precisionText: "No Confidence Gate",
+      note: "High network round-trip latency and unverified synthesis on low-similarity queries."
     },
     {
-      name: 'Valispace / Violet Labs',
+      name: "Manual Prompt-Only Prototypes",
       isWinner: false,
-      latencyText: '280 ms',
-      precisionText: '81.0%',
-      note: 'Lightweight parameter tables lacking Edge-LLM OCR provenance',
-    },
-  ],
+      latencyText: "No Eval Harness",
+      precisionText: "Silent Regressions",
+      note: "Lacks automated CI benchmark suites and strict multi-tenant data isolation."
+    }
+  ]
 };
