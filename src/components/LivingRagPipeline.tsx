@@ -66,7 +66,7 @@ export const LivingRagPipeline: React.FC<LivingRagPipelineProps> = ({ isExecutin
       </div>
 
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.5 }}>
-        Watch the cute living JSON character carry <code style={{ color: '#22d3ee', fontFamily: 'monospace' }}>&#123; tenant_id: "agentpress", query &#125;</code> across 9 blazing-fast execution nodes from browser to secure vector SQLite storage and back.
+        Watch the cute living JSON character carry <code style={{ color: '#22d3ee', fontFamily: 'monospace' }}>&#123; tenant_id: "GANDIVA_AI", query &#125;</code> across 9 blazing-fast execution nodes from browser to secure vector SQLite storage and back.
       </p>
 
       {/* Pipeline Track Grid */}

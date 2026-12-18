@@ -73,20 +73,20 @@ interface IntentConsoleComponentProps {
 
 export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ onExecuteQuery }) => {
   const [query, setQuery] = useState<string>('');
-  const [selectedTenant, setSelectedTenant] = useState<'agentpress' | 'irukadark' | 'nuel'>('agentpress');
+  const [selectedTenant, setSelectedTenant] = useState<'GANDIVA_AI' | 'COLOSSEUM' | 'GILGAMESH_CORE'>('GANDIVA_AI');
   const [isExecuting, setIsExecuting] = useState<boolean>(false);
   const [semanticScore, setSemanticScore] = useState<number>(0.96);
   const [aiAnswer, setAiAnswer] = useState<string>(
     'Executive Knowledge Synthesis: Real-time multi-tenant neural retrieval indicates nominal operational stability across enterprise vector embeddings. Active guardrails ensure sub-20ms inference latency, zero-trust cryptographic validation, and rigorous memory isolation.'
   );
   const [citations, setCitations] = useState<Citation[]>([
-    { title: 'Enterprise Agentic AI & RAG Architecture', content: 'AgentPress Enterprise RAG framework delivers multi-tenant retrieval, hybrid semantic ranking combining dense vectors with BM25 keyword matching, and low-latency FastAPI orchestration ensuring sub-20ms responses for mission-critical enterprise workflows.', relevance_score: 0.98 },
+    { title: 'Enterprise Agentic AI & RAG Architecture', content: 'GANDIVA_AI Enterprise RAG framework delivers multi-tenant retrieval, hybrid semantic ranking combining dense vectors with BM25 keyword matching, and low-latency FastAPI orchestration ensuring sub-20ms responses for mission-critical enterprise workflows.', relevance_score: 0.98 },
     { title: 'LLM Security & Fail-Closed Guardrails', content: 'Fail-Closed Guardrails actively intercept and neutralize prompt injection attacks, zero-shot jailbreaks, and PII leakage while enforcing strict cross-tenant data isolation and hallucination prevention boundaries.', relevance_score: 0.95 },
     { title: 'MVP-to-Production Enterprise AI Delivery', content: 'Accelerated delivery playbook bridges rapid prototyping with production hardening, featuring automated pytest validation suites, deterministic JSON output contracts, and continuous latency monitoring.', relevance_score: 0.92 },
   ]);
   const [errorState, setErrorState] = useState<string | null>(null);
   const [responseMeta, setResponseMeta] = useState<{ resolvedTenant: string; durationMs: number; queryRewritten: boolean; cacheHit: boolean; tokensSavedEstimate: number } | null>({
-    resolvedTenant: 'agentpress',
+    resolvedTenant: 'GANDIVA_AI',
     durationMs: 14,
     queryRewritten: true,
     cacheHit: true,
@@ -94,10 +94,10 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
   });
 
   const samplePrompts = [
-    'Verify PO #PW-8841 3-way match tolerances',
-    'Review UK/US AIA G702 and G703 pay applications',
-    'Sync ProEst estimating with Sage 300 CRE ledger',
-    'Check sub-20ms cache telemetry & fail-closed gate',
+    'Benchmark Colosseum multi-agent reasoning & tool execution',
+    'Audit Gandiva.ai workflow state & Pydantic v2 schema gates',
+    'Evaluate multi-agent sandbox tasks in Colosseum Arena',
+    'Check 14ms contiguous cache & 0.25 fail-closed gate',
     'Test gibberish query to trigger fail-closed exception gate',
   ];
 
@@ -227,7 +227,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
               HUMAN INTENT PROMPT & MULTI-TENANT SELECTOR
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              {(['agentpress', 'irukadark', 'nuel'] as const).map((t) => (
+              {(['GANDIVA_AI', 'COLOSSEUM', 'GILGAMESH_CORE'] as const).map((t) => (
                 <button
                   key={t}
                   onClick={() => setSelectedTenant(t)}
@@ -245,7 +245,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
                     transition: 'all 0.2s ease',
                   }}
                 >
-                  {t === 'agentpress' ? 'AgentPress' : t === 'irukadark' ? 'IrukaDark' : 'Nuel'}
+                  {t === 'GANDIVA_AI' ? 'GANDIVA_AI' : t === 'COLOSSEUM' ? 'COLOSSEUM' : 'GILGAMESH_CORE'}
                 </button>
               ))}
             </div>
@@ -254,7 +254,7 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
           <textarea
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type your strategic intent (e.g., 'Autonomous agent workflow scaling & revenue' or 'AgentPress vs Competitor RAG benchmarks')..."
+            placeholder="Type your strategic intent (e.g., 'Autonomous agent workflow scaling & revenue' or 'GANDIVA_AI vs Competitor RAG benchmarks')..."
             className="query-textarea"
           />
 

@@ -102,7 +102,7 @@ export function App() {
           }}>
             <Sparkles size={20} />
           </div>
-          <span style={{ color: '#fff', fontWeight: 800, letterSpacing: '0.5px' }}>Spatial3D AI Studio</span>
+          <span style={{ color: '#fff', fontWeight: 800, letterSpacing: '0.5px' }}>Gilgamesh AI Studio</span>
         </div>
 
         <div className="nav-links" style={{ background: 'rgba(10, 11, 16, 0.4)', backdropFilter: 'blur(16px)', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)', padding: '0.4rem' }}>
@@ -136,7 +136,7 @@ export function App() {
                 <Sparkles size={14} /> Stage 01 • Gravitational Singularity & Sovereign AI
               </div>
               <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, color: '#fff', marginBottom: '1rem', lineHeight: 1.1, textShadow: '0 0 40px rgba(192,132,252,0.4)' }}>
-                Spatial3D AI Studio
+                Gilgamesh AI Studio
               </h1>
               <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '750px', margin: '0 auto', lineHeight: 1.6 }}>
                 Experience real-time multi-tenant enterprise RAG orchestration powered by custom 3D globe visualization, sub-20ms vector retrieval, and fail-closed zero-trust guardrails.

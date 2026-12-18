@@ -27,9 +27,9 @@ export interface GilgameshRetrievalResult {
 export const SPATIAL_STUDIO_CHUNKS: GilgameshChunk[] = [
   {
     id: 'SPATIAL-OVERVIEW-ARCH',
-    title: 'Spatial3D AI Studio: Company Overview & Enterprise Architecture',
-    content: 'Spatial3D AI Studio (operated by AgentPress Enterprise) builds an immersive multi-tenant enterprise RAG and spatial AI orchestration platform. Our technology stack combines React, TypeScript, and Three.js 3D globe visualizations on the frontend with a robust FastAPI / Python backend, Pydantic validation contracts, SQLite Row-Level Security (RLS) tenant isolation, and Gemini semantic embeddings.',
-    keywords: ['company', 'overview', 'about', 'what', 'is', 'this', 'spatial3d', 'ai', 'studio', 'agentpress', 'architecture', 'stack', 'react', 'typescript', 'three.js', 'fastapi', 'python', 'rag', 'multi-tenant', 'overview', 'about']
+    title: 'Gilgamesh AI Studio: Company Overview & Enterprise Architecture',
+    content: 'Gilgamesh AI Studio (operated by GANDIVA_AI Enterprise) builds an immersive multi-tenant enterprise RAG and spatial AI orchestration platform. Our technology stack combines React, TypeScript, and Three.js 3D globe visualizations on the frontend with a robust FastAPI / Python backend, Pydantic validation contracts, SQLite Row-Level Security (RLS) tenant isolation, and Gemini semantic embeddings.',
+    keywords: ['company', 'overview', 'about', 'what', 'is', 'this', 'spatial3d', 'ai', 'studio', 'GANDIVA_AI', 'architecture', 'stack', 'react', 'typescript', 'three.js', 'fastapi', 'python', 'rag', 'multi-tenant', 'overview', 'about']
   },
   {
     id: 'SPATIAL-SUB20MS-CACHE',
@@ -46,8 +46,8 @@ export const SPATIAL_STUDIO_CHUNKS: GilgameshChunk[] = [
   {
     id: 'SPATIAL-MULTITENANT-ISOLATION',
     title: 'Multi-Tenant Cryptographic Isolation & Security',
-    content: 'Cryptographic tenant partitioning ensures absolute data separation between enterprise tenants (AgentPress, Timple AI, Irukadark, Nuel) while maintaining immutable audit trails and dedicated memory virtualization for all RAG operations.',
-    keywords: ['multi-tenant', 'isolation', 'cryptographic', 'partitioning', 'tenant', 'tenants', 'security', 'audit', 'trail', 'agentpress', 'timple', 'irukadark', 'nuel']
+    content: 'Cryptographic tenant partitioning ensures absolute data separation between enterprise tenants (GANDIVA_AI, Timple AI, COLOSSEUM, GILGAMESH_CORE) while maintaining immutable audit trails and dedicated memory virtualization for all RAG operations.',
+    keywords: ['multi-tenant', 'isolation', 'cryptographic', 'partitioning', 'tenant', 'tenants', 'security', 'audit', 'trail', 'GANDIVA_AI', 'timple', 'COLOSSEUM', 'GILGAMESH_CORE']
   },
   {
     id: 'SPATIAL-THREEJS-GLOBE',
@@ -75,7 +75,7 @@ export const SPATIAL_STUDIO_CHUNKS: GilgameshChunk[] = [
   }
 ];
 
-export function executeGilgameshRetrieval(query: string, tenantId: string = 'agentpress'): GilgameshRetrievalResult {
+export function executeGilgameshRetrieval(query: string, tenantId: string = 'GANDIVA_AI'): GilgameshRetrievalResult {
   const qLower = query.toLowerCase().trim();
   const queryTokens = new Set(qLower.split(/[\s,._-]+/).filter(t => t.length > 1));
 
@@ -127,7 +127,7 @@ export function executeGilgameshRetrieval(query: string, tenantId: string = 'age
   const durationMs = Math.floor(11 + Math.random() * 8); // 11ms to 18ms varying cache telemetry
 
   if (isException) {
-    const rewritten = `Spatial3D AI Studio multi-tenant RAG enterprise architecture and sub-20ms vector retrieval`;
+    const rewritten = `Gilgamesh AI Studio multi-tenant RAG enterprise architecture and sub-20ms vector retrieval`;
     const exceptionCitations = scoredChunks.slice(0, 3).map(item => ({
       title: item.chunk.title,
       content: item.chunk.content,
@@ -167,7 +167,7 @@ export function executeGilgameshRetrieval(query: string, tenantId: string = 'age
 
   let synthesizedAnswer = '';
   if (isGeneralQuery) {
-    synthesizedAnswer = `Spatial3D AI Studio (operated by AgentPress Enterprise) builds an immersive multi-tenant enterprise RAG and spatial AI orchestration platform. Our technical stack combines React, TypeScript, and Three.js 3D globe visualizations on the frontend with a robust FastAPI / Python backend, Pydantic validation contracts, SQLite Row-Level Security (RLS) tenant isolation, and Gemini semantic embeddings. Operating within sub-20ms contiguous cache telemetry (${durationMs}ms latency), our platform delivers 86%–98% retrieval confidence across distributed enterprise workloads.`;
+    synthesizedAnswer = `Gilgamesh AI Studio (operated by GANDIVA_AI Enterprise) builds an immersive multi-tenant enterprise RAG and spatial AI orchestration platform. Our technical stack combines React, TypeScript, and Three.js 3D globe visualizations on the frontend with a robust FastAPI / Python backend, Pydantic validation contracts, SQLite Row-Level Security (RLS) tenant isolation, and Gemini semantic embeddings. Operating within sub-20ms contiguous cache telemetry (${durationMs}ms latency), our platform delivers 86%–98% retrieval confidence across distributed enterprise workloads.`;
   } else {
     const chunkFacts = top3.map(t => t.chunk.content).join(' ');
     synthesizedAnswer = `Executive Synthesis for tenant '${tenantId}': Real-time neural retrieval successfully matched core knowledge vectors anchored around '${top3[0]?.chunk.title}'. Integrating verified metrics and rules: ${chunkFacts} Operating within sub-20ms contiguous cache telemetry (${durationMs}ms latency) with an average confidence score of ${(avgConfidence * 100).toFixed(0)}%, maintaining cryptographic zero-trust isolation and real-time RAM vector caching.`;
