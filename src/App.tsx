@@ -5,6 +5,7 @@ import { SupernovaSpace3D } from './components/SupernovaSpace3D';
 import { LivingRagPipeline } from './components/LivingRagPipeline';
 import { PipelineGuardians } from './components/PipelineGuardians';
 import { Terminal, Layers, Sparkles, Compass } from 'lucide-react';
+import { COMPANY_CONFIG } from './companyConfig';
 import './App.css';
 
 function ScrollFadeCard({ children, style, className }: { children: React.ReactNode; style?: React.CSSProperties; className?: string }) {
@@ -102,7 +103,7 @@ export function App() {
           }}>
             <Sparkles size={20} />
           </div>
-          <span style={{ color: '#fff', fontWeight: 800, letterSpacing: '0.5px' }}>Lever AI Studio</span>
+          <span style={{ color: '#fff', fontWeight: 800, letterSpacing: '0.5px' }}>{COMPANY_CONFIG.brandName}</span>
         </div>
 
         <div className="nav-links" style={{ background: 'rgba(10, 11, 16, 0.4)', backdropFilter: 'blur(16px)', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)', padding: '0.4rem' }}>
@@ -120,7 +121,7 @@ export function App() {
         <div className="nav-actions">
           <div className="status-indicator" style={{ background: 'rgba(34, 211, 238, 0.1)', color: '#22d3ee', border: '1px solid rgba(34, 211, 238, 0.3)' }}>
             <span className="status-dot" style={{ backgroundColor: '#22d3ee', boxShadow: '0 0 10px #22d3ee' }} />
-            <span>Deterministic Core Active</span>
+            <span>{COMPANY_CONFIG.stagePills[3]}</span>
           </div>
         </div>
       </nav>
@@ -133,13 +134,13 @@ export function App() {
           <div>
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(192, 132, 252, 0.15)', color: '#c084fc', padding: '0.5rem 1.25rem', borderRadius: '30px', border: '1px solid rgba(192, 132, 252, 0.4)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                <Sparkles size={14} /> Deterministic Physics & Provenance Core
+                <Sparkles size={14} /> {COMPANY_CONFIG.stagePills[0]}
               </div>
               <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, color: '#fff', marginBottom: '1rem', lineHeight: 1.1, textShadow: '0 0 40px rgba(192,132,252,0.4)' }}>
-                Lever AI Studio
+                {COMPANY_CONFIG.heroTitle}
               </h1>
               <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '750px', margin: '0 auto', lineHeight: 1.6 }}>
-                Deterministic spatial intelligence, typed engineering graphs, and Edge-LLM document OCR engineered for aerospace and defense hardware innovation.
+                {COMPANY_CONFIG.heroSubtitle}
               </p>
             </div>
 
@@ -153,7 +154,7 @@ export function App() {
             <div>
               <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', padding: '0.5rem 1.25rem', borderRadius: '30px', border: '1px solid rgba(56, 189, 248, 0.4)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                  <Terminal size={14} /> Stage 02 • Living Behind-the-Scenes RAG Motion Pipeline
+                  <Terminal size={14} /> {COMPANY_CONFIG.stagePills[1]}
                 </div>
                 <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: 800, color: '#fff', marginBottom: '1rem' }}>
                   Active Motion Pipeline & Cute JSON Transit
@@ -174,7 +175,7 @@ export function App() {
             <div>
               <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(74, 222, 128, 0.15)', color: '#4ade80', padding: '0.5rem 1.25rem', borderRadius: '30px', border: '1px solid rgba(74, 222, 128, 0.4)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                  <Layers size={14} /> Stage 03 • Zero-Trust Guardians & Architecture
+                  <Layers size={14} /> {COMPANY_CONFIG.stagePills[2]}
                 </div>
                 <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: 800, color: '#fff', marginBottom: '1rem' }}>
                   Zero-Trust Security & Token-Saving Guardians
